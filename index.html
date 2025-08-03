@@ -1,0 +1,155 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>استعلام عن النتائج</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: linear-gradient(to bottom, #0073cf, #ffcc66);
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      direction: rtl;
+      color: #333;
+      padding: 20px;
+    }
+    .container {
+      background: #fefefe;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px auto;
+      max-width: 400px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    }
+    .form-control {
+      width: 100%;
+      height: 55px;
+      margin: 10px 0;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+    button {
+      background-color: orange;
+      color: white;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      width: 100%;
+      margin-top: 15px;
+    }
+    .marquee-container {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: green;
+      color: #fff;
+      overflow: hidden;
+      text-align: center;
+    }
+    .marquee-text {
+      display: inline-block;
+      white-space: nowrap;
+      animation: scroll-right 15s linear infinite;
+      font-size: 16px;
+      padding: 5px 0;
+    }
+    @keyframes scroll-right {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+  </style>
+</head>
+<body>
+  <h2>نتائج الثانوية العامة في سوريا</h2>
+  <h3>اختر الفرع واختر المحافظة ومن ثم أدخل رقم الاكتتاب</h3>
+
+  <div class="container">
+    <select id="branch" class="form-control">
+      <option value="">اختر الفرع</option>
+      <option value="العلمي">العلمي</option>
+      <option value="الأدبي">الأدبي</option>
+     
+    </select>
+
+    <select id="city" class="form-control">
+      <option value="">اختر المحافظة</option>
+      <option value="دمشق">دمشق</option>
+      <option value="ريف دمشق">ريف دمشق</option>
+      <option value="القنيطرة">القنيطرة</option>
+      <option value="درعا">درعا</option>
+      <option value="السويداء">السويداء</option>
+      <option value="حمص">حمص</option>
+      <option value="حماة">حماة</option>
+      <option value="طرطوس">طرطوس</option>
+      <option value="اللاذقية">اللاذقية</option>
+      <option value="إدلب">إدلب</option>
+      <option value="حلب">حلب</option>
+      <option value="الرقة">الرقة</option>
+      <option value="دير الزور">دير الزور</option>
+      <option value="الحسكة">الحسكة</option>
+    </select>
+
+    <input type="text" id="number" class="form-control" placeholder="أدخل رقم الاكتتاب">
+
+    <button onclick="submitForm()">اظهار النتيجة</button>
+  </div>
+
+  <div class="marquee-container">
+    <div class="marquee-text">
+      شكراً لكم على أستخدام الموقع | ألف ألف ألف مبروك للجميع | وفرصة سعيدة في المرة القادمة | مع تحيات محمد الهندي 0991566091
+    </div>
+  </div>
+
+  <script>
+    function submitForm() {
+      const branch = document.getElementById("branch").value;
+      const city = document.getElementById("city").value;
+      const number = document.getElementById("number").value;
+
+      if (!branch || !city || !number) {
+        alert("يرجى ملء جميع الحقول!");
+        return;
+      }
+
+      // حفظ البيانات
+      localStorage.setItem("branch", branch);
+      localStorage.setItem("city", city);
+      localStorage.setItem("number", number);
+
+      let targetPage = "";
+      if (branch === "العلمي") {
+        targetPage = "result_science.html";
+      } else if (branch === "الأدبي") {
+        targetPage = "result_literature.html";
+      } else {
+        alert("عرض النتائج متاح فقط للفرع العلمي أو الأدبي حالياً.");
+        return;
+      }
+
+      window.location.href = `${targetPage}?branch=${encodeURIComponent(branch)}&city=${encodeURIComponent(city)}&number=${encodeURIComponent(number)}`;
+    }
+
+    // استرجاع البيانات عند الرجوع
+    window.onload = function() {
+      const branch = localStorage.getItem("branch");
+      const city = localStorage.getItem("city");
+      const number = localStorage.getItem("number");
+
+      if (branch) document.getElementById("branch").value = branch;
+      if (city) document.getElementById("city").value = city;
+      if (number) document.getElementById("number").value = number;
+    }
+  </script>
+</body>
+</html>

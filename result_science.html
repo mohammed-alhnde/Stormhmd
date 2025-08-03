@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>نتيجة الفرع العلمي</title>
+  <style>
+    body { font-family: Arial; direction: rtl; background: #f0fff0; padding: 20px; text-align: center; }
+    table { margin: auto; border-collapse: collapse; width: 80%; }
+    th, td { border: 1px solid #ccc; padding: 10px; }
+    th { background: #4CAF50; color: white; }
+    .back-button {
+      margin-top: 30px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #ff9900;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .back-button:hover {
+      background-color: #e68a00;
+    }
+  </style>
+</head>
+<body>
+  <h2>نتيجة الطالب - الفرع العلمي</h2>
+  <p id="info"></p>
+
+  <table>
+    <tr><th>المادة</th><th>العلامة</th></tr>
+    <tr><td>الرياضيات</td><td>95</td></tr>
+    <tr><td>الفيزياء</td><td>90</td></tr>
+    <tr><td>الكيمياء</td><td>89</td></tr>
+    <tr><td>العلوم العامة</td><td>88</td></tr>
+    <tr><td>اللغة العربية</td><td>84</td></tr>
+    <tr><td>اللغة الإنجليزية</td><td>90</td></tr>
+    <tr><td>اللغة الفرنسية</td><td>90</td></tr>
+    <tr><td>الديانة</td><td>30</td></tr>
+  </table>
+
+  <button onclick="goBack()" class="back-button">العودة لتعديل البيانات</button>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const city = params.get("city");
+    const number = params.get("number");
+    document.getElementById("info").innerText = `المحافظة: ${city} | رقم الاكتتاب: ${number}`;
+
+    function goBack() {
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>
